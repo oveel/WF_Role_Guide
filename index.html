@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Warframe Role Guide</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Warframe Role Guide</h1>
+  </header>
+
+  <main>
+
+    <!-- Filter section -->
+    <section class="filters">
+      <label for="role-filter">Filter by role:</label>
+      <select id="role-filter">
+        <option value="all">All roles</option>
+        <option value="DPS">DPS</option>
+        <option value="Survivability">Survivability</option>
+        <option value="Crowd Control">Crowd Control</option>
+        <option value="Stealth">Stealth</option>
+        <option value="Self Buffer">Self Buffer</option>
+        <option value="Weapon Buffer">Weapon Buffer</option>
+        <option value="Support">Support</option>
+        <option value="Enemy Debuffer">Enemy Debuffer</option>
+      </select>
+    </section>
+
+    <!-- Cards section.
+         Each card lists its roles in the data-roles attribute (separated by commas).
+         The filtering script will read this attribute to show or hide cards. -->
+    <section class="cards" id="cards">
+
+      <article class="card" data-roles="Stealth,DPS">
+        <img class="card-img" src="img/ash.png" alt="Ash">
+        <div class="card-body">
+          <h2 class="card-name">Ash</h2>
+          <div class="card-roles">
+            <span class="role-tag">Stealth</span>
+            <span class="role-tag">DPS</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-roles="DPS,Crowd Control">
+        <img class="card-img" src="img/atlas.png" alt="Atlas">
+        <div class="card-body">
+          <h2 class="card-name">Atlas</h2>
+          <div class="card-roles">
+            <span class="role-tag">DPS</span>
+            <span class="role-tag">Crowd Control</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-roles="Support,Enemy Debuffer">
+        <img class="card-img" src="img/banshee.png" alt="Banshee">
+        <div class="card-body">
+          <h2 class="card-name">Banshee</h2>
+          <div class="card-roles">
+            <span class="role-tag">Support</span>
+            <span class="role-tag">Enemy Debuffer</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-roles="Survivability,Crowd Control">
+        <img class="card-img" src="img/baruuk.png" alt="Baruuk">
+        <div class="card-body">
+          <h2 class="card-name">Baruuk</h2>
+          <div class="card-roles">
+            <span class="role-tag">Survivability</span>
+            <span class="role-tag">Crowd Control</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-roles="Weapon Buffer,Self Buffer,DPS">
+        <img class="card-img" src="img/caliban.png" alt="Caliban">
+        <div class="card-body">
+          <h2 class="card-name">Caliban</h2>
+          <div class="card-roles">
+            <span class="role-tag">Weapon Buffer</span>
+            <span class="role-tag">Self Buffer</span>
+            <span class="role-tag">DPS</span>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <p class="no-results" id="no-results" hidden>No Warframes found for this role.</p>
+
+  </main>
+
+  <footer>
+    <p>Warframe is a trademark of Digital Extremes. Images courtesy of the Warframe Wiki.</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
