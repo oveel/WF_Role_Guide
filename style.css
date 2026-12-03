@@ -1,4 +1,3 @@
-/* ---------- Base ---------- */
 :root {
   --bg: #20202a;
   --panel: #2d2d3d;
@@ -7,7 +6,7 @@
   --accent-light: #bdbde0;
   --text: #e8e8f2;
   --text-muted: #9a9ab5;
-  --img-size: 120px; /* Size of the character image on the page */
+  --img-size: 120px;
 }
 
 * {
@@ -23,7 +22,6 @@ body {
   line-height: 1.4;
 }
 
-/* ---------- Header ---------- */
 header {
   text-align: center;
   padding: 32px 0 16px;
@@ -43,12 +41,32 @@ h1 {
   color: var(--text-muted);
 }
 
+.criteria {
+  max-width: 900px;
+  margin: 16px auto 0;
+  padding: 14px 18px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+}
+
+.criteria h2 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+  color: var(--accent-light);
+}
+
+.criteria p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
 main {
   max-width: 900px;
   margin: 0 auto;
 }
 
-/* ---------- Filter ---------- */
 .filters {
   display: flex;
   align-items: center;
@@ -76,7 +94,6 @@ main {
   outline: 2px solid var(--accent);
 }
 
-/* ---------- Cards ---------- */
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
@@ -99,7 +116,6 @@ main {
   transform: translateY(-2px);
 }
 
-/* Hidden state, to be toggled by the filtering script */
 .card.hidden {
   display: none;
 }
@@ -138,14 +154,12 @@ main {
   border-radius: 4px;
 }
 
-/* ---------- Empty state ---------- */
 .no-results {
   margin-top: 24px;
   text-align: center;
   color: var(--text-muted);
 }
 
-/* ---------- Footer ---------- */
 footer {
   margin: 48px 0 24px;
   text-align: center;
@@ -153,7 +167,6 @@ footer {
   color: var(--text-muted);
 }
 
-/* ---------- Small screens ---------- */
 @media (max-width: 420px) {
   :root {
     --img-size: 90px;
