@@ -49,6 +49,26 @@
       </select>
     </section>
 
+    <details class="advanced" id="advanced">
+      <summary>Advanced filter: combine and exclude roles</summary>
+      <div class="advanced-body">
+        <p class="advanced-help">
+          Click a role once to include it (+), twice to exclude it (&minus;), and a third time to clear it.
+        </p>
+        <div class="chips" id="role-chips"></div>
+        <div class="advanced-controls">
+          <label for="match-mode">Included roles:</label>
+          <select id="match-mode">
+            <option value="all">Must have all of them</option>
+            <option value="any">Must have at least one</option>
+          </select>
+          <button type="button" id="clear-filters">Clear all filters</button>
+        </div>
+      </div>
+    </details>
+
+    <p class="result-count" id="result-count"></p>
+
     <section class="cards" id="cards">
 
       <article class="card" data-roles="DPS,Enemy Debuffer,Stealth,Support,Mobility">
@@ -952,7 +972,7 @@
 
     </section>
 
-    <p class="no-results" id="no-results" hidden>No Warframes found for this role.</p>
+    <p class="no-results" id="no-results" hidden>No Warframes match these filters.</p>
 
   </main>
 

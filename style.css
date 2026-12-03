@@ -94,6 +94,97 @@ main {
   outline: 2px solid var(--accent);
 }
 
+.advanced {
+  margin: -12px 0 20px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+}
+
+.advanced summary {
+  padding: 10px 16px;
+  color: var(--accent-light);
+  cursor: pointer;
+}
+
+.advanced-body {
+  padding: 4px 16px 16px;
+}
+
+.advanced-help {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 5px 12px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--panel-border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--accent);
+}
+
+.chip[data-state="include"] {
+  color: #12261a;
+  background: #8fd6a4;
+  border-color: #8fd6a4;
+}
+
+.chip[data-state="exclude"] {
+  color: #2b1212;
+  background: #e69a9a;
+  border-color: #e69a9a;
+  text-decoration: line-through;
+}
+
+.advanced-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.advanced-controls label {
+  color: var(--text-muted);
+}
+
+.advanced-controls select,
+.advanced-controls button {
+  padding: 6px 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.advanced-controls button:hover {
+  border-color: var(--accent);
+}
+
+.result-count {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
