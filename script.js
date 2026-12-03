@@ -19,5 +19,4 @@ function filterCards() {
 
 roleFilter.addEventListener("change", filterCards);
 
-// Reset on load so a browser-restored selection stays in sync with the cards
 filterCards();
