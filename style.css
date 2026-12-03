@@ -96,75 +96,56 @@ main {
 
 .advanced {
   margin: -12px 0 20px;
+}
+
+.advanced h2 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: normal;
+  color: var(--accent-light);
+}
+
+.advanced-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 16px 18px;
   background: var(--panel);
-  border: 1px solid var(--panel-border);
+  border: 3px solid var(--panel-border);
   border-radius: 8px;
 }
 
-.advanced summary {
-  padding: 10px 16px;
-  color: var(--accent-light);
-  cursor: pointer;
-}
-
-.advanced-body {
-  padding: 4px 16px 16px;
-}
-
-.advanced-help {
+.advanced-column h3 {
   margin: 0 0 12px;
-  font-size: 0.9rem;
-  color: var(--text-muted);
+  font-size: 1rem;
+  font-weight: normal;
+  color: var(--text);
 }
 
-.chips {
+.role-checks {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 8px 16px;
 }
 
-.chip {
-  padding: 5px 12px;
-  font: inherit;
-  font-size: 0.9rem;
-  color: var(--text);
-  background: transparent;
-  border: 1px solid var(--panel-border);
-  border-radius: 999px;
+.role-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.95rem;
   cursor: pointer;
 }
 
-.chip:hover {
-  border-color: var(--accent);
+.role-check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  cursor: pointer;
 }
 
-.chip[data-state="include"] {
-  color: #12261a;
-  background: #8fd6a4;
-  border-color: #8fd6a4;
-}
-
-.chip[data-state="exclude"] {
-  color: #2b1212;
-  background: #e69a9a;
-  border-color: #e69a9a;
-  text-decoration: line-through;
-}
-
-.advanced-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  margin-top: 16px;
-}
-
-.advanced-controls label {
-  color: var(--text-muted);
-}
-
-.advanced-controls select,
-.advanced-controls button {
+.advanced-box button {
+  grid-column: 1 / -1;
+  justify-self: start;
   padding: 6px 12px;
   font: inherit;
   color: var(--text);
@@ -174,7 +155,7 @@ main {
   cursor: pointer;
 }
 
-.advanced-controls button:hover {
+.advanced-box button:hover {
   border-color: var(--accent);
 }
 
@@ -268,6 +249,12 @@ footer {
   }
 
   .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .advanced-box {
     grid-template-columns: 1fr;
   }
 }

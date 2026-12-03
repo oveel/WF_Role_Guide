@@ -1,60 +1,55 @@
 const roleFilter = document.getElementById("role-filter");
-const matchMode = document.getElementById("match-mode");
-const chipsBox = document.getElementById("role-chips");
+const includeBox = document.getElementById("include-roles");
+const excludeBox = document.getElementById("exclude-roles");
 const clearButton = document.getElementById("clear-filters");
 const cards = document.querySelectorAll(".card");
 const noResults = document.getElementById("no-results");
 const resultCount = document.getElementById("result-count");
 
-const states = {};
-const STATE_ORDER = ["none", "include", "exclude"];
-const SYMBOLS = { none: "", include: "+ ", exclude: "− " };
+function addCheckbox(container, role, opposite) {
+  const label = document.createElement("label");
+  label.className = "role-check";
+
+  const text = document.createElement("span");
+  text.textContent = role;
+
+  const box = document.createElement("input");
+  box.type = "checkbox";
+  box.value = role;
+  box.addEventListener("change", () => {
+    if (box.checked) {
+      const other = opposite().querySelector('input[value="' + CSS.escape(role) + '"]');
+      if (other) other.checked = false;
+    }
+    filterCards();
+  });
+
+  label.append(text, box);
+  container.appendChild(label);
+}
 
 Array.from(roleFilter.options)
   .filter((option) => option.value !== "all")
   .forEach((option) => {
-    const role = option.value;
-    states[role] = "none";
-
-    const chip = document.createElement("button");
-    chip.type = "button";
-    chip.className = "chip";
-    chip.dataset.role = role;
-    chip.addEventListener("click", () => {
-      const next = (STATE_ORDER.indexOf(states[role]) + 1) % STATE_ORDER.length;
-      states[role] = STATE_ORDER[next];
-      updateChip(chip);
-      filterCards();
-    });
-    updateChip(chip);
-    chipsBox.appendChild(chip);
+    addCheckbox(includeBox, option.value, () => excludeBox);
+    addCheckbox(excludeBox, option.value, () => includeBox);
   });
 
-function updateChip(chip) {
-  const role = chip.dataset.role;
-  const state = states[role];
-  chip.dataset.state = state;
-  chip.textContent = SYMBOLS[state] + role;
-  const label = { none: "not filtered", include: "included", exclude: "excluded" }[state];
-  chip.setAttribute("aria-label", role + ", " + label);
+function checkedRoles(container) {
+  return Array.from(container.querySelectorAll("input:checked")).map((box) => box.value);
 }
 
 function filterCards() {
   const selected = roleFilter.value;
-  const included = Object.keys(states).filter((role) => states[role] === "include");
-  const excluded = Object.keys(states).filter((role) => states[role] === "exclude");
-  const needAll = matchMode.value === "all";
+  const included = checkedRoles(includeBox);
+  const excluded = checkedRoles(excludeBox);
   let visible = 0;
 
   cards.forEach((card) => {
     const roles = card.dataset.roles.split(",").map((role) => role.trim());
 
     const passesDropdown = selected === "all" || roles.includes(selected);
-    const passesInclude =
-      included.length === 0 ||
-      (needAll
-        ? included.every((role) => roles.includes(role))
-        : included.some((role) => roles.includes(role)));
+    const passesInclude = included.every((role) => roles.includes(role));
     const passesExclude = !excluded.some((role) => roles.includes(role));
 
     const show = passesDropdown && passesInclude && passesExclude;
@@ -68,16 +63,13 @@ function filterCards() {
 
 function clearFilters() {
   roleFilter.value = "all";
-  matchMode.value = "all";
-  chipsBox.querySelectorAll(".chip").forEach((chip) => {
-    states[chip.dataset.role] = "none";
-    updateChip(chip);
+  document.querySelectorAll(".role-check input").forEach((box) => {
+    box.checked = false;
   });
   filterCards();
 }
 
 roleFilter.addEventListener("change", filterCards);
-matchMode.addEventListener("change", filterCards);
 clearButton.addEventListener("click", clearFilters);
 
 clearFilters();

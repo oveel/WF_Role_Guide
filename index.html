@@ -49,23 +49,20 @@
       </select>
     </section>
 
-    <details class="advanced" id="advanced">
-      <summary>Advanced filter: combine and exclude roles</summary>
-      <div class="advanced-body">
-        <p class="advanced-help">
-          Click a role once to include it (+), twice to exclude it (&minus;), and a third time to clear it.
-        </p>
-        <div class="chips" id="role-chips"></div>
-        <div class="advanced-controls">
-          <label for="match-mode">Included roles:</label>
-          <select id="match-mode">
-            <option value="all">Must have all of them</option>
-            <option value="any">Must have at least one</option>
-          </select>
-          <button type="button" id="clear-filters">Clear all filters</button>
+    <section class="advanced" id="advanced">
+      <h2>Advanced search</h2>
+      <div class="advanced-box">
+        <div class="advanced-column">
+          <h3>Must contain the following roles</h3>
+          <div class="role-checks" id="include-roles"></div>
         </div>
+        <div class="advanced-column">
+          <h3>Exclude the following roles</h3>
+          <div class="role-checks" id="exclude-roles"></div>
+        </div>
+        <button type="button" id="clear-filters">Clear all filters</button>
       </div>
-    </details>
+    </section>
 
     <p class="result-count" id="result-count"></p>
 
