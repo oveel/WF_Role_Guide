@@ -62,6 +62,41 @@ h1 {
   color: var(--text);
 }
 
+.site-nav {
+  margin-top: 14px;
+}
+
+.site-nav a {
+  color: var(--accent-light);
+}
+
+.site-nav a:hover {
+  color: var(--text);
+}
+
+.role-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.role-item {
+  padding: 14px 18px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+}
+
+.role-item h2 {
+  margin: 0 0 6px;
+  font-size: 1.2rem;
+  color: var(--accent-light);
+}
+
+.role-item p {
+  margin: 0;
+}
+
 main {
   max-width: 900px;
   margin: 0 auto;
