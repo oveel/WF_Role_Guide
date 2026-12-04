@@ -32,6 +32,11 @@
   <main>
 
     <section class="filters">
+      <label for="name-search">Search by name:</label>
+      <input type="search" id="name-search" placeholder="Type a Warframe name" autocomplete="off">
+    </section>
+
+    <section class="filters">
       <label for="role-filter">Filter by role:</label>
       <select id="role-filter">
         <option value="all">All roles</option>
@@ -52,8 +57,8 @@
       </select>
     </section>
 
-    <section class="advanced" id="advanced">
-      <h2>Advanced search</h2>
+    <details class="advanced" id="advanced">
+      <summary>Advanced search</summary>
       <div class="advanced-box">
         <div class="advanced-column">
           <h3>Must contain the following roles</h3>
@@ -65,7 +70,7 @@
         </div>
         <button type="button" id="clear-filters">Clear all filters</button>
       </div>
-    </section>
+    </details>
 
     <p class="result-count" id="result-count"></p>
 
