@@ -1,11 +1,19 @@
 const nameSearch = document.getElementById("name-search");
 const roleFilter = document.getElementById("role-filter");
+const primaryFilter = document.getElementById("primary-filter");
 const includeBox = document.getElementById("include-roles");
 const excludeBox = document.getElementById("exclude-roles");
 const clearButton = document.getElementById("clear-filters");
 const cards = document.querySelectorAll(".card");
 const noResults = document.getElementById("no-results");
 const resultCount = document.getElementById("result-count");
+
+const primaryRoles = new Set(Array.from(cards).map((card) => card.dataset.primary));
+Array.from(roleFilter.options)
+  .filter((option) => primaryRoles.has(option.value))
+  .forEach((option) => {
+    primaryFilter.add(new Option(option.value, option.value));
+  });
 
 function addCheckbox(container, role, opposite) {
   const label = document.createElement("label");
@@ -43,6 +51,7 @@ function checkedRoles(container) {
 function filterCards() {
   const query = nameSearch.value.trim().toLowerCase();
   const selected = roleFilter.value;
+  const selectedPrimary = primaryFilter.value;
   const included = checkedRoles(includeBox);
   const excluded = checkedRoles(excludeBox);
   let visible = 0;
@@ -52,11 +61,12 @@ function filterCards() {
 
     const name = card.querySelector(".card-name").textContent.toLowerCase();
     const passesName = name.includes(query);
+    const passesPrimary = selectedPrimary === "all" || card.dataset.primary === selectedPrimary;
     const passesDropdown = selected === "all" || roles.includes(selected);
     const passesInclude = included.every((role) => roles.includes(role));
     const passesExclude = !excluded.some((role) => roles.includes(role));
 
-    const show = passesName && passesDropdown && passesInclude && passesExclude;
+    const show = passesName && passesPrimary && passesDropdown && passesInclude && passesExclude;
     card.classList.toggle("hidden", !show);
     if (show) visible++;
   });
@@ -68,6 +78,7 @@ function filterCards() {
 function clearFilters() {
   nameSearch.value = "";
   roleFilter.value = "all";
+  primaryFilter.value = "all";
   document.querySelectorAll(".role-check input").forEach((box) => {
     box.checked = false;
   });
@@ -76,6 +87,7 @@ function clearFilters() {
 
 nameSearch.addEventListener("input", filterCards);
 roleFilter.addEventListener("change", filterCards);
+primaryFilter.addEventListener("change", filterCards);
 clearButton.addEventListener("click", clearFilters);
 
 clearFilters();
